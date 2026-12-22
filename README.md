@@ -4,6 +4,19 @@ A standalone Java 17-compatible library and CLI that attributes JaCoCo executabl
 to the author returned by `git blame`. Application and test code use only the JDK;
 Git must be on `PATH`. Maven plugins are build tools, not runtime dependencies.
 
+# Getting Started
+
+## Prerequisites
+
+Requires JDK 17+ to build and run.  Tested with JDK 17, 21, 25, and 27. 
+
+The tool consumes `jacoco.xml`, produced by jacooco, but does not itself require jacoco or maven.
+
+Its JDK does not need to match the JDK of the covered application. XML reports from applications
+compiled with Java 17, 21, and 25 use the source line counters this tool reads.
+The application producing the report must use a JaCoCo agent and report generator
+that support its Java version.
+
 ## Build and run
 
 ```sh
@@ -31,17 +44,7 @@ The XML must come from the selected git commit. The tool reads committed source 
 so dirty working files do not change attribution. It cannot detect every stale
 report: an outdated line number can still exist at a different commit.
 
-## Java and JaCoCo compatibility
-
-Compatible with JDK 17, 21, 25, and 27. 
-
-The tool consumes `jacoco.xml`, not `.exec` files or `.class` files. Its JDK does
-not need to match the JDK of the covered application. XML reports from applications
-compiled with Java 17, 21, and 25 use the source line counters this tool reads.
-The application producing the report must use a JaCoCo agent and report generator
-that support its Java version.
-
-## Java library
+## To use as a java library
 
 Example usage:
 
