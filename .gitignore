@@ -1,0 +1,5 @@
+.DS_Store
+/dev/
+/target/
+/jacoco-blame-report.html
+/reports/
